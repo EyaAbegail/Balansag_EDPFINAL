@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Game Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-logo">NEXUS</div>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+    <div class="loader-text">INITIALIZING CATALOG...</div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" aria-hidden="true">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-logo">NEXUS</div>
+      <div class="nav-right">
+        <button class="wishlist-btn" id="wishlist-nav-btn">
+          ♥ Wishlist
+          <span class="wishlist-count" id="wishlist-count">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-parallax" id="hero-parallax"></div>
+      <div class="hero-grid-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">// DISCOVER · EXPLORE · CONQUER</p>
+        <h1 class="hero-title">Your Universe<br>of Games</h1>
+        <p class="hero-sub">Explore the most immersive titles across every genre. Find your next obsession.</p>
+        <a href="#catalog" class="hero-cta">▶ Browse Catalog</a>
+      </div>
+    </section>
+
+    <!-- Filter / Search -->
+    <section class="filter-section">
+      <form class="search-form" id="search-form" novalidate>
+        <input type="text" class="search-input" id="search-input" placeholder="Search by title or genre…" autocomplete="off" />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+      <div class="genre-filters" id="genre-filters"></div>
+      <p class="validation-msg" id="validation-msg"></p>
+    </section>
+
+    <!-- Catalog -->
+    <main class="catalog-section" id="catalog">
+      <div class="catalog-header">
+        <span class="catalog-title">// GAME CATALOG</span>
+        <span class="catalog-count" id="catalog-count"></span>
+      </div>
+      <div class="game-grid" id="game-grid"></div>
+      <p class="no-results" id="no-results">No games match your search.</p>
+    </main>
+
+    <!-- NEW: Newsletter Signup Form -->
+    <section class="newsletter-section">
+      <div class="newsletter-container">
+        <h2 class="newsletter-title">📬 JOIN THE NEXUS</h2>
+        <p class="newsletter-sub">Get exclusive game drops and updates straight to your inbox.</p>
+        <form id="signup-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First Name *</label>
+              <input type="text" id="first-name" name="first-name" placeholder="John" />
+              <span class="field-error" id="first-name-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name *</label>
+              <input type="text" id="last-name" name="last-name" placeholder="Doe" />
+              <span class="field-error" id="last-name-error"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="john.doe@example.com" />
+            <span class="field-error" id="email-error"></span>
+          </div>
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="terms" name="terms" />
+              <span>I agree to receive news and offers from NEXUS.</span>
+            </label>
+            <span class="field-error" id="terms-error"></span>
+          </div>
+          <button type="submit" class="signup-btn">Subscribe Now</button>
+          <p class="form-feedback" id="signup-feedback"></p>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Sidebar Panel -->
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-close" id="sidebar-close">✕</button>
+    <img src="" alt="" class="sidebar-cover" id="sidebar-cover" />
+    <div class="sidebar-body">
+      <p class="sidebar-eyebrow" id="sidebar-genre"></p>
+      <h2 class="sidebar-title" id="sidebar-title"></h2>
+      <div class="sidebar-meta">
+        <div class="meta-item"><div class="meta-label">Rating</div><div class="meta-val" id="sidebar-rating"></div></div>
+        <div class="meta-item"><div class="meta-label">Release Year</div><div class="meta-val" id="sidebar-year"></div></div>
+        <div class="meta-item"><div class="meta-label">Avg Playtime</div><div class="meta-val" id="sidebar-playtime"></div></div>
+        <div class="meta-item"><div class="meta-label">Developer</div><div class="meta-val" id="sidebar-dev"></div></div>
+      </div>
+      <p class="sidebar-desc" id="sidebar-desc"></p>
+
+      <!-- Video Player -->
+      <div class="video-wrapper">
+        <video class="game-video" id="game-video" muted playsinline src="videos/video.mp4"></video>
+        <div class="video-overlay" id="video-overlay">
+          <button class="video-play-btn" id="video-play-btn">▶</button>
+          <span class="video-label">Game Trailer</span>
+        </div>
+        <div class="video-ended-overlay" id="video-ended-overlay">
+          <span>TRAILER ENDED</span>
+          <button class="video-replay-btn" id="video-replay-btn">↺ REPLAY</button>
+        </div>
+      </div>
+
+      <div class="video-controls">
+        <button class="vc-btn" id="vc-play">▶ Play</button>
+        <button class="vc-btn" id="vc-pause">⏸ Pause</button>
+        <span class="vc-status" id="vc-status">STOPPED</span>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn-sidebar-wish" id="sidebar-wish-btn">♥ Add to Wishlist</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Keyboard Hint -->
+  <div id="kbd-hint">← → Navigate games &nbsp;|&nbsp; ESC Close panel</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
